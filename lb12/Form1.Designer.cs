@@ -150,7 +150,7 @@
             Controls.Add(btnEdit);
             Controls.Add(btnAdd);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Менеджер завдань";
             ((System.ComponentModel.ISupportInitialize)numericPriority).EndInit();
             ResumeLayout(false);
             PerformLayout();
