@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            lblPriority = new System.Windows.Forms.Label();
+            lblTitle = new System.Windows.Forms.Label();
+            lblTasks = new System.Windows.Forms.Label();
             btnAdd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
@@ -43,9 +46,9 @@
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(86, 270);
+            btnAdd.Location = new System.Drawing.Point(460, 134);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(75, 23);
+            btnAdd.Size = new System.Drawing.Size(115, 32);
             btnAdd.TabIndex = 0;
             btnAdd.Text = "Add Task";
             btnAdd.UseVisualStyleBackColor = true;
@@ -53,9 +56,9 @@
             // 
             // btnEdit
             // 
-            btnEdit.Location = new Point(167, 270);
+            btnEdit.Location = new System.Drawing.Point(585, 134);
             btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(75, 23);
+            btnEdit.Size = new System.Drawing.Size(115, 32);
             btnEdit.TabIndex = 1;
             btnEdit.Text = "Edit";
             btnEdit.UseVisualStyleBackColor = true;
@@ -63,9 +66,9 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(248, 270);
+            btnDelete.Location = new System.Drawing.Point(460, 174);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(75, 23);
+            btnDelete.Size = new System.Drawing.Size(115, 32);
             btnDelete.TabIndex = 2;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = true;
@@ -73,19 +76,19 @@
             // 
             // btnPriority
             // 
-            btnPriority.Location = new Point(329, 260);
+            btnPriority.Location = new System.Drawing.Point(585, 174);
             btnPriority.Name = "btnPriority";
-            btnPriority.Size = new Size(75, 42);
+            btnPriority.Size = new System.Drawing.Size(115, 32);
             btnPriority.TabIndex = 3;
-            btnPriority.Text = "Change Priority";
+            btnPriority.Text = "Change priority";
             btnPriority.UseVisualStyleBackColor = true;
             btnPriority.Click += btnPriority_Click;
             // 
             // btnComplete
             // 
-            btnComplete.Location = new Point(410, 262);
+            btnComplete.Location = new System.Drawing.Point(460, 214);
             btnComplete.Name = "btnComplete";
-            btnComplete.Size = new Size(75, 38);
+            btnComplete.Size = new System.Drawing.Size(240, 32);
             btnComplete.TabIndex = 4;
             btnComplete.Text = "Complete";
             btnComplete.UseVisualStyleBackColor = true;
@@ -93,9 +96,9 @@
             // 
             // btnUndo
             // 
-            btnUndo.Location = new Point(491, 270);
+            btnUndo.Location = new System.Drawing.Point(460, 330);
             btnUndo.Name = "btnUndo";
-            btnUndo.Size = new Size(75, 23);
+            btnUndo.Size = new System.Drawing.Size(115, 32);
             btnUndo.TabIndex = 5;
             btnUndo.Text = "Undo";
             btnUndo.UseVisualStyleBackColor = true;
@@ -103,9 +106,9 @@
             // 
             // btnRedo
             // 
-            btnRedo.Location = new Point(572, 270);
+            btnRedo.Location = new System.Drawing.Point(585, 330);
             btnRedo.Name = "btnRedo";
-            btnRedo.Size = new Size(75, 23);
+            btnRedo.Size = new System.Drawing.Size(115, 32);
             btnRedo.TabIndex = 6;
             btnRedo.Text = "Redo";
             btnRedo.UseVisualStyleBackColor = true;
@@ -115,30 +118,57 @@
             // 
             listBox1.FormattingEnabled = true;
             listBox1.ItemHeight = 15;
-            listBox1.Location = new Point(74, 94);
+            listBox1.Location = new System.Drawing.Point(20, 38);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(283, 94);
+            listBox1.Size = new System.Drawing.Size(420, 324);
             listBox1.TabIndex = 8;
             // 
             // textBoxTitle
             // 
-            textBoxTitle.Location = new Point(385, 94);
+            textBoxTitle.Location = new System.Drawing.Point(460, 38);
             textBoxTitle.Name = "textBoxTitle";
-            textBoxTitle.Size = new Size(100, 23);
+            textBoxTitle.Size = new System.Drawing.Size(240, 23);
             textBoxTitle.TabIndex = 9;
             // 
             // numericPriority
             // 
-            numericPriority.Location = new Point(542, 95);
+            numericPriority.Location = new System.Drawing.Point(460, 92);
             numericPriority.Name = "numericPriority";
-            numericPriority.Size = new Size(120, 23);
+            numericPriority.Size = new System.Drawing.Size(240, 23);
             numericPriority.TabIndex = 10;
+            // 
+            // lblTasks
+            // 
+            lblTasks.AutoSize = true;
+            lblTasks.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblTasks.Location = new System.Drawing.Point(20, 16);
+            lblTasks.Name = "lblTasks";
+            lblTasks.Text = "Завдання";
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblTitle.Location = new System.Drawing.Point(460, 16);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Text = "Назва";
+            // 
+            // lblPriority
+            // 
+            lblPriority.AutoSize = true;
+            lblPriority.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblPriority.Location = new System.Drawing.Point(460, 70);
+            lblPriority.Name = "lblPriority";
+            lblPriority.Text = "Пріоритет";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new System.Drawing.Size(720, 382);
+            Controls.Add(lblPriority);
+            Controls.Add(lblTitle);
+            Controls.Add(lblTasks);
             Controls.Add(numericPriority);
             Controls.Add(textBoxTitle);
             Controls.Add(listBox1);
@@ -157,6 +187,9 @@
         }
 
         #endregion
+        private System.Windows.Forms.Label lblPriority;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Label lblTasks;
 
         private Button btnAdd;
         private Button btnEdit;
