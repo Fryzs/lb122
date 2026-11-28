@@ -6,13 +6,13 @@ using System.Threading.Tasks;
 
 namespace lb12
 {
-    public class Task
+    public class TodoTask
     {
         public string Title { get; set; }
         public int Priority { get; set; }
         public bool IsCompleted { get; set; }
 
-        public Task(string title, int priority)
+        public TodoTask(string title, int priority)
         {
             Title = title;
             Priority = priority;

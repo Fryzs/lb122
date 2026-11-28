@@ -1,17 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace lb12
+﻿namespace lb12
 {
     public class DeleteTaskCommand : ICommand
     {
-        private TaskManager manager;
-        private Task task;
+        private readonly TaskManager manager;
+        private readonly TodoTask task;
+        private int index = -1;
 
-        public DeleteTaskCommand(TaskManager manager, Task task)
+        public DeleteTaskCommand(TaskManager manager, TodoTask task)
         {
             this.manager = manager;
             this.task = task;
@@ -19,12 +14,14 @@ namespace lb12
 
         public void Execute()
         {
-            manager.DeleteTask(task);
+            index = manager.DeleteTask(task);
         }
 
+        // Завдання повертається на своє місце, а не в кінець списку.
         public void Undo()
         {
-            manager.CreateTask(task);
+            if (index >= 0)
+                manager.InsertTask(index, task);
         }
     }
 }

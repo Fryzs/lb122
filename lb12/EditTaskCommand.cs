@@ -8,11 +8,11 @@ namespace lb12
 {
     public class EditTaskCommand : ICommand
     {
-        private Task task;
+        private TodoTask task;
         private string newTitle;
         private string oldTitle;
 
-        public EditTaskCommand(Task task, string newTitle)
+        public EditTaskCommand(TodoTask task, string newTitle)
         {
             this.task = task;
             this.newTitle = newTitle;

@@ -1,100 +1,95 @@
-namespace lb12
+﻿namespace lb12
 {
     public partial class Form1 : Form
     {
-        TaskManager manager = new TaskManager();
-        CommandManager commandManager = new CommandManager();
+        private readonly TaskManager manager = new TaskManager();
+        private readonly CommandManager commandManager = new CommandManager();
 
         public Form1()
         {
             InitializeComponent();
+            UpdateList(null);
         }
 
-        private void UpdateList()
+        private TodoTask? SelectedTask => listBox1.SelectedItem as TodoTask;
+
+        /// <summary>
+        /// Оновлює список, зберігаючи виділення (раніше після кожної дії його
+        /// доводилось шукати знову), і вмикає Undo/Redo лише коли є що скасувати.
+        /// </summary>
+        private void UpdateList(TodoTask? select)
         {
+            listBox1.BeginUpdate();
             listBox1.Items.Clear();
             foreach (var task in manager.Tasks)
-            {
                 listBox1.Items.Add(task);
-            }
+            if (select != null && listBox1.Items.Contains(select))
+                listBox1.SelectedItem = select;
+            listBox1.EndUpdate();
+
+            btnUndo.Enabled = commandManager.CanUndo;
+            btnRedo.Enabled = commandManager.CanRedo;
         }
 
-
-        private void btnPriority_Click(object sender, EventArgs e)
+        private void Run(ICommand command, TodoTask? select)
         {
-            if (listBox1.SelectedItem == null) return;
-
-            Task task = (Task)listBox1.SelectedItem;
-
-            var command = new ChangePriorityCommand(manager, task, (int)numericPriority.Value);
             commandManager.ExecuteCommand(command);
-
-            UpdateList();
+            UpdateList(select);
         }
 
-        private void btnComplete_Click(object sender, EventArgs e)
+        private string? ReadTitle()
         {
-            if (listBox1.SelectedItem == null) return;
+            string title = textBoxTitle.Text.Trim();
+            if (title.Length > 0) return title;
 
-            Task task = (Task)listBox1.SelectedItem;
-
-            var command = new CompleteTaskCommand(task);
-            commandManager.ExecuteCommand(command);
-
-            UpdateList();
-        }
-
-
-
-        private void btnUndo_Click(object sender, EventArgs e)
-        {
-            commandManager.Undo();
-            UpdateList();
-        }
-
-        private void btnRedo_Click(object sender, EventArgs e)
-        {
-            commandManager.Redo();
-            UpdateList();
-        }
-
-        private void btnEdit_Click_1(object sender, EventArgs e)
-        {
-            if (listBox1.SelectedItem == null) return;
-
-            Task task = (Task)listBox1.SelectedItem;
-
-            var command = new EditTaskCommand(task, textBoxTitle.Text);
-            commandManager.ExecuteCommand(command);
-
-            UpdateList();
+            MessageBox.Show(this, "Введіть назву завдання.", "Завдання", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            textBoxTitle.Focus();
+            return null;
         }
 
         private void btnAdd_Click_1(object sender, EventArgs e)
         {
-            Task task = new Task(textBoxTitle.Text, (int)numericPriority.Value);
+            if (ReadTitle() is not { } title) return;
+            var task = new TodoTask(title, (int)numericPriority.Value);
+            Run(new CreateTaskCommand(manager, task), task);
+        }
 
-            var command = new CreateTaskCommand(manager, task);
-            commandManager.ExecuteCommand(command);
-
-            UpdateList();
+        private void btnEdit_Click_1(object sender, EventArgs e)
+        {
+            if (SelectedTask is not { } task || ReadTitle() is not { } title) return;
+            Run(new EditTaskCommand(task, title), task);
         }
 
         private void btnDelete_Click_1(object sender, EventArgs e)
         {
-            if (listBox1.SelectedItem == null) return;
-
-            Task task = (Task)listBox1.SelectedItem;
-
-            var command = new DeleteTaskCommand(manager, task);
-            commandManager.ExecuteCommand(command);
-
-            UpdateList();
+            if (SelectedTask is not { } task) return;
+            Run(new DeleteTaskCommand(manager, task), null);
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void btnPriority_Click(object sender, EventArgs e)
         {
+            if (SelectedTask is not { } task) return;
+            Run(new ChangePriorityCommand(manager, task, (int)numericPriority.Value), task);
+        }
 
+        private void btnComplete_Click(object sender, EventArgs e)
+        {
+            if (SelectedTask is not { } task) return;
+            Run(new CompleteTaskCommand(manager, task), task);
+        }
+
+        private void btnUndo_Click(object sender, EventArgs e)
+        {
+            var selected = SelectedTask;
+            commandManager.Undo();
+            UpdateList(selected);
+        }
+
+        private void btnRedo_Click(object sender, EventArgs e)
+        {
+            var selected = SelectedTask;
+            commandManager.Redo();
+            UpdateList(selected);
         }
     }
 }

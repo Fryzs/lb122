@@ -9,9 +9,9 @@ namespace lb12
     public class CreateTaskCommand : ICommand
     {
         private TaskManager manager;
-        private Task task;
+        private TodoTask task;
 
-        public CreateTaskCommand(TaskManager manager, Task task)
+        public CreateTaskCommand(TaskManager manager, TodoTask task)
         {
             this.manager = manager;
             this.task = task;

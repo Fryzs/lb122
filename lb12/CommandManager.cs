@@ -10,8 +10,11 @@ namespace lb12
 
     public class CommandManager
     {
-        private Stack<ICommand> undoStack = new Stack<ICommand>();
-        private Stack<ICommand> redoStack = new Stack<ICommand>();
+        private readonly Stack<ICommand> undoStack = new Stack<ICommand>();
+        private readonly Stack<ICommand> redoStack = new Stack<ICommand>();
+
+        public bool CanUndo => undoStack.Count > 0;
+        public bool CanRedo => redoStack.Count > 0;
 
         public void ExecuteCommand(ICommand command)
         {

@@ -1,30 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace lb12
+﻿namespace lb12
 {
     public class CompleteTaskCommand : ICommand
     {
-        private Task task;
-        private bool oldState;
+        private readonly TaskManager manager;
+        private readonly TodoTask task;
+        private readonly bool oldState;
 
-        public CompleteTaskCommand(Task task)
+        public CompleteTaskCommand(TaskManager manager, TodoTask task)
         {
+            this.manager = manager;
             this.task = task;
             oldState = task.IsCompleted;
         }
 
-        public void Execute()
-        {
-            task.IsCompleted = true;
-        }
+        public void Execute() => manager.SetCompleted(task, true);
 
-        public void Undo()
-        {
-            task.IsCompleted = oldState;
-        }
+        public void Undo() => manager.SetCompleted(task, oldState);
     }
 }

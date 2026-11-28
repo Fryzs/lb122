@@ -9,11 +9,11 @@ namespace lb12
     public class ChangePriorityCommand : ICommand
     {
         private TaskManager manager;
-        private Task task;
+        private TodoTask task;
         private int newPriority;
         private int oldPriority;
 
-        public ChangePriorityCommand(TaskManager manager, Task task, int priority)
+        public ChangePriorityCommand(TaskManager manager, TodoTask task, int priority)
         {
             this.manager = manager;
             this.task = task;
